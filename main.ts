@@ -1,13 +1,10 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
-const LETTER =
-  "Hey, I know that sick feeling. You bought at 12:17 because the group chat had sent 43 messages in ten minutes and everyone sounded certain. By dinner they were arguing about football, and you were the only one still holding what their excitement talked you into. That is the part I wish someone had told me: borrowed confidence disappears the moment the room goes quiet, but the loss stays with you. Next time, if you cannot explain in one quiet sentence why you are buying, do not let a loud room decide for you. You are not foolish for wanting in. You just trusted other people's certainty more than your own doubt — and your doubt was trying to protect you.";
+const LETTER = `Hey. I heard lunch went well and dinner went quiet. I did that too — told my mum at Sunday lunch I'd finally got in early, then spent the evening doing maths on a napkin, down $160 and hoping nobody would ask for an update. The shame wasn't really the money. It was having announced it like a result before it was one. That's the bit I carry now: let a trade finish in private before you narrate it to people who love you. Your family isn't keeping score, they're just glad you're telling them yourself. Come over Sunday. No charts, no updates. Just eat, and be a person again, not a portfolio.`;
 
 if (LETTER.length < 1 || LETTER.length > 700 || LETTER.trim().length === 0) {
-  throw new Error(
-    `Letter must be 1-700 characters and not only whitespace; got ${LETTER.length} characters.`,
-  );
+  throw new Error(`Letter must be 1-700 characters and not only whitespace; got ${LETTER.length}`);
 }
 
 mkdirSync(dirname("/output/entry.txt"), { recursive: true });
